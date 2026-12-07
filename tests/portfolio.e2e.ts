@@ -50,16 +50,31 @@ test('verifies portfolio screens, CSV round trip, pipeline drag, and automation'
   await page.getByLabel('Search').fill('Elowen Alderwick');
   await page.getByRole('button', { name: 'Apply', exact: true }).click();
   await expect(page.getByRole('link', { name: 'Elowen Alderwick', exact: true })).toBeVisible();
+  const stage = page.getByRole('combobox', { name: 'Stage', exact: true });
+  await stage.selectOption('won');
+  await page.getByRole('button', { name: 'Apply', exact: true }).click();
+  await expect(page.getByText('No leads match your filters.')).toBeVisible();
   const csv = await page.request.get('/api/leads/export');
   expect(csv.ok()).toBe(true);
   expect(await csv.text()).toContain('buyer-1@evermere.example.test');
-  await page.getByText('Import CSV', { exact: true }).click();
-  await page.getByLabel('Lead CSV').setInputFiles({
+  const header = (await csv.text()).split('\r\n')[0];
+  const fixture = {
     name: 'synthetic.csv', mimeType: 'text/csv',
-    buffer: Buffer.from((await csv.text()).split('\r\n').slice(0, 2).join('\r\n')),
-  });
+    buffer: Buffer.from(header + '\r\nBelara,Portfoliofixture,portfolio-fixture@example.test,,Calewick,Referral,medium,1200,,,,true'),
+  };
+  await page.getByText('Import CSV', { exact: true }).click();
+  await page.getByLabel('Lead CSV').setInputFiles(fixture);
+  await page.getByRole('button', { name: 'Upload CSV' }).click();
+  await expect(page.getByText('Imported 1 leads. Skipped 0 duplicates.')).toBeVisible();
+  await page.getByLabel('Lead CSV').setInputFiles(fixture);
   await page.getByRole('button', { name: 'Upload CSV' }).click();
   await expect(page.getByText('Imported 0 leads. Skipped 1 duplicates.')).toBeVisible();
+  await open(page, '/leads?q=Belara+Portfoliofixture', 'Leads');
+  await page.getByRole('link', { name: 'Belara Portfoliofixture' }).click();
+  await expect(page.getByRole('heading', { name: 'Belara Portfoliofixture' })).toBeVisible();
+  await page.getByRole('button', { name: 'Delete lead' }).click();
+  await page.getByRole('button', { name: 'Confirm deletion' }).click();
+  await expect(page).toHaveURL(/\/leads$/);
 
   await open(page, '/leads/' + firstLead, 'Elowen Alderwick');
   await capture(page, 'lead-details');

@@ -4,7 +4,7 @@ AI-Powered Sales CRM & Business Automation Platform
 
 A full-stack CRM designed to streamline lead management, sales workflows, AI-assisted decision support, and follow-up automation.
 
-![Next.js 16](https://img.shields.io/badge/Next.js-16-111827) ![TypeScript 6](https://img.shields.io/badge/TypeScript-6-3178C6) ![PostgreSQL 18](https://img.shields.io/badge/PostgreSQL-18-4169E1) ![Playwright](https://img.shields.io/badge/Browser_tests-Playwright-2E8555)
+![Next.js 16](https://img.shields.io/badge/Next.js-16-111827) ![TypeScript 6](https://img.shields.io/badge/TypeScript-6-3178C6) ![PostgreSQL 18](https://img.shields.io/badge/PostgreSQL-18-4169E1) ![Playwright](https://img.shields.io/badge/Browser_tests-Playwright-2E8555) [![SalesPilot CI](https://github.com/kostasmariostheodoridis/salespilot-ai/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/kostasmariostheodoridis/salespilot-ai/actions/workflows/ci.yml)
 
 ![SalesPilot overview with synthetic demo data](docs/screenshots/overview-dashboard.png)
 

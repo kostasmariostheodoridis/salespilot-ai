@@ -57,6 +57,9 @@ test('scopes representative access, saves lead and notes, moves stage, runs simu
     await expect(outsider.getByRole('heading', { name: 'Page unavailable' })).toBeVisible();
     const response = await outsider.request.get('/api/leads/export');
     expect(await response.text()).not.toContain(`e2e-${unique}@example.test`);
+    await outsider.goto('/assistant?lead=' + new URL(url).pathname.split('/').at(-1));
+    await expect(outsider.getByRole('heading', { name: 'AI Assistant' })).toBeVisible();
+    await expect(outsider.getByRole('button', { name: 'Generate', exact: true })).toHaveCount(0);
   } finally {
     await another.close();
   }
