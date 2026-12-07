@@ -1,0 +1,60 @@
+{
+  "name": "salespilot-ai",
+  "version": "1.0.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "author": "Konstantinos Theodoridis",
+  "description": "AI-Powered Sales CRM & Business Automation Platform",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "oxlint --deny-warnings",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "vitest run",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "tsx scripts/migrate.ts",
+    "test:integration": "node --import tsx --test tests/*.integration.ts",
+    "test:e2e": "playwright test",
+    "env:init": "node scripts/init-env.mjs",
+    "db:seed": "tsx scripts/seed.ts",
+    "automation:run": "tsx scripts/automation.ts"
+  },
+  "dependencies": {
+    "@tailwindcss/postcss": "4.3.5",
+    "csv-parse": "7.0.3",
+    "drizzle-orm": "0.45.4",
+    "lucide-react": "1.88.0",
+    "next": "16.5.1",
+    "openai": "7.71.0",
+    "pg": "8.23.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-is": "19.3.1",
+    "recharts": "3.11.3",
+    "server-only": "0.0.1",
+    "tailwindcss": "4.3.5",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@next/env": "16.5.1",
+    "@playwright/test": "1.65.2",
+    "@types/node": "24.19.4",
+    "@types/pg": "8.23.1",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "drizzle-kit": "0.31.11",
+    "oxlint": "1.97.0",
+    "tsx": "4.23.15",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
+  },
+  "overrides": {
+    "@esbuild-kit/core-utils": {
+      "esbuild": "0.25.12"
+    }
+  }
+}

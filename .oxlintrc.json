@@ -1,0 +1,13 @@
+{
+  "plugins": ["eslint", "typescript", "react", "jsx-a11y", "nextjs"],
+  "categories": { "correctness": "error" },
+  "rules": {
+    "react/rules-of-hooks": "error",
+    "react/exhaustive-deps": "error",
+    "typescript/no-explicit-any": "error",
+    "jsx-a11y/alt-text": "error",
+    "jsx-a11y/label-has-associated-control": "error",
+    "nextjs/no-html-link-for-pages": "error"
+  },
+  "ignorePatterns": [".local/**", ".next/**", "next-env.d.ts", "coverage/**", "playwright-report/**", "test-results/**"]
+}
